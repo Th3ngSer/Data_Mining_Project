@@ -1,0 +1,121 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-infrasight}
+      POSTGRES_USER: ${POSTGRES_USER:-infrasight}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me-for-local-development}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./sql/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-infrasight} -d ${POSTGRES_DB:-infrasight}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  pipeline:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-infrasight}
+      POSTGRES_USER: ${POSTGRES_USER:-infrasight}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me-for-local-development}
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ./data:/app/data:ro
+
+  dashboard:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: ["streamlit", "run", "src/dashboard/app.py", "--server.address=0.0.0.0", "--server.port=8501"]
+    ports:
+      - "${DASHBOARD_PORT:-8501}:8501"
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-infrasight}
+      GOLD_READ_USER: infrasight_gold_reader
+      GOLD_READ_PASSWORD: ${GOLD_READ_PASSWORD:-change-me-gold-reader}
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  anomaly:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: ["python3", "scripts/run_anomaly_baseline.py"]
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-infrasight}
+      POSTGRES_USER: ${POSTGRES_USER:-infrasight}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me-for-local-development}
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  gold:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: ["python3", "scripts/refresh_gold.py"]
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-infrasight}
+      POSTGRES_USER: ${POSTGRES_USER:-infrasight}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me-for-local-development}
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  silver:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: ["python3", "scripts/transform_silver.py", "--once"]
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-infrasight}
+      POSTGRES_USER: ${POSTGRES_USER:-infrasight}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me-for-local-development}
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  ingestion:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: ["python3", "scripts/ingest_bgl.py"]
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-infrasight}
+      POSTGRES_USER: ${POSTGRES_USER:-infrasight}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me-for-local-development}
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
+      BGL_SOURCE_PATH: /app/data/raw/BGL.log
+      BGL_SOURCE_ID: ${BGL_SOURCE_ID:-bgl}
+      BGL_BATCH_SIZE: ${BGL_BATCH_SIZE:-10000}
+      BGL_INTERVAL_SECONDS: ${BGL_INTERVAL_SECONDS:-120}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ./data:/app/data:ro
+
+volumes:
+  postgres_data:

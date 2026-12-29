@@ -1,0 +1,153 @@
+{
+  "source": "data/raw/BGL.log",
+  "rows": 4747963,
+  "basic_parse_passed": 4713493,
+  "basic_parse_failed": 34470,
+  "non_alert_rows": 4365033,
+  "alert_rows": 348460,
+  "alert_rate": 0.07392818871270203,
+  "distinct_nodes": 69252,
+  "earliest_utc": "2005-06-03T22:42:50+00:00",
+  "latest_utc": "2006-01-04T16:00:05+00:00",
+  "out_of_order_steps": 0,
+  "label_counts": {
+    "-": 4365033,
+    "APPREAD": 5983,
+    "KERNDTLB": 152734,
+    "KERNMC": 342,
+    "KERNRTSP": 3983,
+    "KERNSTOR": 63491,
+    "APPCHILD": 320,
+    "APPALLOC": 144,
+    "KERNSOCK": 209,
+    "MASNORM": 10,
+    "LINKDISC": 24,
+    "KERNNOETH": 14,
+    "KERNTERM": 23338,
+    "APPUNAV": 2048,
+    "KERNPOW": 192,
+    "KERNPROG": 5,
+    "LINKPAP": 14,
+    "APPBUSY": 512,
+    "APPTORUS": 10,
+    "MASABNORM": 37,
+    "KERNCON": 16,
+    "APPSEV": 49651,
+    "MONPOW": 12,
+    "MONNULL": 2,
+    "KERNMNT": 720,
+    "KERNMNTF": 31531,
+    "KERNMICRO": 1503,
+    "APPRES": 2370,
+    "LINKIAP": 166,
+    "KERNPAN": 18,
+    "KERNEXT": 1,
+    "KERNFLOAT": 3,
+    "KERNBIT": 1,
+    "KERNRTSA": 3,
+    "MMCS": 3,
+    "KERNREC": 6145,
+    "KERNSERV": 94,
+    "MONILL": 1,
+    "APPTO": 1991,
+    "LINKBLL": 2,
+    "KERNTLBE": 1,
+    "APPOUT": 816
+  },
+  "level_counts": {
+    "INFO": 3701880,
+    "FATAL": 854658,
+    "WARNING": 23357,
+    "SEVERE": 19213,
+    "ERROR": 112355,
+    "Kill": 306,
+    "FAILURE": 1714,
+    "single": 4,
+    "microseconds": 4,
+    "0x00544eb8,": 2
+  },
+  "top_components": [
+    [
+      "KERNEL",
+      4290181
+    ],
+    [
+      "APP",
+      228536
+    ],
+    [
+      "DISCOVERY",
+      97172
+    ],
+    [
+      "MMCS",
+      88930
+    ],
+    [
+      "HARDWARE",
+      5148
+    ],
+    [
+      "MONITOR",
+      1681
+    ],
+    [
+      "LINKCARD",
+      1170
+    ],
+    [
+      "FATAL",
+      306
+    ],
+    [
+      "CMCS",
+      211
+    ],
+    [
+      "BGLMASTER",
+      145
+    ]
+  ],
+  "top_nodes": [
+    [
+      "R30-M0-N9-C:J16-U01",
+      152329
+    ],
+    [
+      "NULL",
+      89296
+    ],
+    [
+      "R02-M1-N0-C:J12-U11",
+      64650
+    ],
+    [
+      "R37-M1-NC-C:J02-U11",
+      35288
+    ],
+    [
+      "UNKNOWN_LOCATION",
+      27039
+    ],
+    [
+      "R16-M1-N2-C:J17-U01",
+      16921
+    ],
+    [
+      "R26-M0-N0-I:J18-U11",
+      14876
+    ],
+    [
+      "R02-M0-N4-C:J04-U11",
+      14051
+    ],
+    [
+      "R06-M1-N6-C:J15-U01",
+      4763
+    ],
+    [
+      "R55-M0-N9-C:J06-U11",
+      4751
+    ]
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "source": "data/sample/bgl_smoke.log",
+  "rows": 2000,
+  "basic_parse_passed": 2000,
+  "basic_parse_failed": 0,
+  "non_alert_rows": 2000,
+  "alert_rows": 0,
+  "alert_rate": 0.0,
+  "distinct_nodes": 2,
+  "earliest_utc": "2005-06-03T22:42:50+00:00",
+  "latest_utc": "2005-06-03T22:49:17+00:00",
+  "out_of_order_steps": 0,
+  "label_counts": {
+    "-": 2000
+  },
+  "level_counts": {
+    "INFO": 2000
+  },
+  "top_components": [
+    [
+      "KERNEL",
+      1999
+    ],
+    [
+      "LINKCARD",
+      1
+    ]
+  ],
+  "top_nodes": [
+    [
+      "R02-M1-N0-C:J12-U11",
+      1999
+    ],
+    [
+      "R27-M1-L3-U18-C",
+      1
+    ]
+  ]
+}
