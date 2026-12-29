@@ -205,6 +205,17 @@ Outputs are published only to Gold:
 
 BGL alert labels are used only for truth/evaluation; they are not input features. The current implementation is a transparent statistical baseline, not Isolation Forest or outage prediction.
 
+## Phase 10: final report and presentation
+
+- Complete report: `docs/final_report.md`
+- 10-minute slide outline: `docs/presentation.md`
+- Live demo and backup checklist: `docs/demo_rehearsal.md`
+- Presentation slides: `docs/InfraSight_Presentation.pptx`
+- Presentation PDF backup: `docs/InfraSight_Presentation.pdf`
+- Dashboard screenshots: `docs/screenshots/`
+
+Rehearse in the recommended 10-minute sequence, then use the dashboard and integration commands in `docs/demo_rehearsal.md` as the primary evidence. Keep screenshots from the Overview, Anomaly, and Pipeline Status tabs as presentation backups.
+
 ## Data scope
 
 The BGL source is a fixed historical archive. InfraSight uses scheduled replay and micro-batches, not live telemetry. Dashboard and anomaly outputs are analytical summaries and must not be presented as live CPU, memory, uptime, or outage prediction claims.
