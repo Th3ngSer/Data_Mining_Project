@@ -6,17 +6,23 @@ import psycopg
 import streamlit as st
 
 
-GOLD_ROLE = os.getenv("GOLD_READ_USER", "infrasight_gold_reader")
-GOLD_PASSWORD = os.getenv("GOLD_READ_PASSWORD", "change-me-gold-reader")
+def config_value(name: str, default: str) -> str:
+    return str(st.secrets.get(name, os.getenv(name, default)))
+
+
+GOLD_ROLE = config_value("GOLD_READ_USER", "infrasight_gold_reader")
+GOLD_PASSWORD = config_value("GOLD_READ_PASSWORD", "change-me-gold-reader")
+POSTGRES_SSLMODE = config_value("POSTGRES_SSLMODE", "require")
 
 
 def connect_gold():
     return psycopg.connect(
-        host=os.getenv("POSTGRES_HOST", "localhost"),
-        port=os.getenv("POSTGRES_PORT", "5432"),
-        dbname=os.getenv("POSTGRES_DB", "infrasight"),
+        host=config_value("POSTGRES_HOST", "localhost"),
+        port=config_value("POSTGRES_PORT", "5432"),
+        dbname=config_value("POSTGRES_DB", "infrasight"),
         user=GOLD_ROLE,
         password=GOLD_PASSWORD,
+        sslmode=POSTGRES_SSLMODE,
         autocommit=True,
     )
 
